@@ -1,0 +1,680 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --red: #8f1725;
+    --dark-red: #5e101b;
+    --green: #164b37;
+    --dark-green: #103426;
+    --gold: #d8ae63;
+    --cream: #fff5e6;
+    --white: #fffdf8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(circle at 50% 15%, #9d2632 0%, transparent 45%),
+        linear-gradient(145deg, #250d15, #4b101c 55%, #190c12);
+    position: relative;
+}
+
+.snow-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: rgba(255,255,255,0.8);
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(40px) rotate(360deg);
+    }
+}
+
+.page-header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 400;
+    color: var(--cream);
+    text-shadow: 0 3px 15px rgba(0,0,0,0.25);
+}
+
+.page-header h1 span {
+    color: #ffb4a9;
+    font-size: 0.65em;
+}
+
+.subtitle {
+    color: #f3d9ce;
+    font-size: 13px;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+}
+
+.calendar-section {
+    position: relative;
+    z-index: 1;
+    width: min(950px, 94%);
+    margin: 10px auto 0;
+}
+
+.house {
+    width: 100%;
+    max-width: 790px;
+    margin: 0 auto;
+    position: relative;
+    padding-top: 105px;
+}
+
+.roof {
+    position: absolute;
+    width: 100%;
+    height: 170px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(145deg, #6c1420, #a42a35 55%, #6d1521);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border-bottom: 5px solid var(--gold);
+}
+
+.roof-snow {
+    position: absolute;
+    width: 100%;
+    height: 25px;
+    top: 0;
+    background: #fff8ed;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    opacity: 0.95;
+}
+
+.roof-star {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    color: #ffe2a1;
+    text-shadow: 0 0 15px #ffda75;
+}
+
+.roof-lights {
+    position: absolute;
+    top: 116px;
+    left: 14%;
+    width: 72%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.roof-lights span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffe9a6;
+    box-shadow: 0 0 12px #ffe9a6;
+    animation: blink 1.5s infinite alternate;
+}
+
+.roof-lights span:nth-child(even) {
+    animation-delay: 0.7s;
+}
+
+@keyframes blink {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.house-windows {
+    position: absolute;
+    top: 142px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 9%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.window {
+    width: 55px;
+    height: 65px;
+    border: 4px solid var(--gold);
+    border-radius: 30px 30px 5px 5px;
+    background: linear-gradient(#ffe6a0, #d78d43);
+    box-shadow: 0 0 22px rgba(255,207,113,0.4);
+    display: grid;
+    place-items: center;
+    color: #8f4924;
+    font-size: 23px;
+}
+
+.house-body {
+    position: relative;
+    min-height: 450px;
+    padding: 70px 28px 35px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,0.08), transparent 15%, transparent 85%, rgba(0,0,0,0.08)),
+        linear-gradient(145deg, #a82b36, #7c1725);
+    border: 5px solid #d6a65c;
+    border-top: 0;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+
+.house-garland {
+    position: absolute;
+    top: 17px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #f3d28e;
+    font-size: 17px;
+    letter-spacing: 8px;
+}
+
+.doors {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 13px;
+    align-items: stretch;
+}
+
+.door {
+    position: relative;
+    min-height: 88px;
+    border: 2px solid #e1bd79;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #1d6747, #10412e);
+    color: #fff1d6;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    box-shadow:
+        inset 0 0 0 3px rgba(255,255,255,0.05),
+        0 5px 10px rgba(0,0,0,0.25);
+    transition: transform 0.25s, filter 0.25s, background 0.25s;
+    overflow: hidden;
+}
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(238,207,145,0.4);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.door::after {
+    content: "✦";
+    position: absolute;
+    top: 7px;
+    right: 9px;
+    font-size: 11px;
+    color: #e9c77d;
+}
+
+.door:hover:not(:disabled) {
+    transform: translateY(-5px);
+    filter: brightness(1.2);
+}
+
+.door .door-number {
+    position: relative;
+    z-index: 1;
+}
+
+.door .door-lock {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+.door.big {
+    grid-column: span 2;
+    min-height: 105px;
+}
+
+.door.tall {
+    grid-row: span 2;
+    min-height: 190px;
+}
+
+.door:disabled {
+    cursor: not-allowed;
+    background: linear-gradient(145deg, #63303a, #49202a);
+    color: #d6b7a9;
+    border-color: #9b765c;
+    filter: saturate(0.65);
+}
+
+.door.opened {
+    background: linear-gradient(145deg, #b58a45, #80602d);
+    color: white;
+}
+
+.house-bottom {
+    background: #123a2b;
+    border: 5px solid #d6a65c;
+    border-top: 0;
+    padding: 13px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 25px;
+}
+
+.calendar-note {
+    text-align: center;
+    margin: 25px 0 16px;
+    color: #f3dfc4;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+}
+
+.calendar-note span {
+    color: var(--gold);
+    padding: 0 8px;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 11px;
+    color: #ead4c7;
+    margin-bottom: 35px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-locked { background: #63303a; }
+.legend-open { background: #1d6747; }
+.legend-seen { background: #b58a45; }
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+    color: #d8b6a6;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+}
+
+/* VENTANA DE SORPRESAS */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(15,5,9,0.82);
+    backdrop-filter: blur(7px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-card {
+    position: relative;
+    width: min(490px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--cream);
+    color: #4c2225;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    padding: 35px 27px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #80303a;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-decoration {
+    color: #b58a45;
+    letter-spacing: 10px;
+    margin-bottom: 14px;
+}
+
+.modal-day {
+    color: #9a6b3c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.modal-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 39px;
+    font-weight: 400;
+    color: #841c2c;
+    margin-bottom: 18px;
+}
+
+.modal-content {
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.modal-footer {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e4cda7;
+    color: #9b6c42;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+}
+
+/* SORPRESA DÍA 1 */
+
+.letter {
+    background: #fffaf0;
+    border: 1px solid #e5c99c;
+    padding: 24px 20px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(90,40,20,0.1);
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.9;
+}
+
+.letter-heart {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* DÍA 2 */
+
+.snow-globe {
+    width: 190px;
+    height: 190px;
+    margin: 10px auto 20px;
+    border-radius: 50%;
+    border: 7px solid #d8bd8c;
+    background: radial-gradient(circle at 35% 25%, #e9f7f5, #9fc5c3 65%, #477d78);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(104,151,143,0.4);
+}
+
+.snow-globe::before {
+    content: "❄  ·  ❄  ·  ❄";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    animation: globe-snow 4s linear infinite;
+}
+
+.snow-globe::after {
+    content: "🎄";
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 75px;
+}
+
+@keyframes globe-snow {
+    from { transform: translateY(-10px); }
+    to { transform: translateY(115px); }
+}
+
+.globe-base {
+    width: 115px;
+    height: 17px;
+    background: #9c6a3b;
+    border-radius: 5px 5px 15px 15px;
+    margin: -2px auto 18px;
+}
+
+/* DÍA 5 */
+
+.memory-photo {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 5px solid white;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.17);
+    margin-bottom: 15px;
+}
+
+.photo-caption {
+    color: #9b6c42;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+}
+
+/* DÍA 6 */
+
+.song-card {
+    background: linear-gradient(145deg, #234b3a, #102c23);
+    color: white;
+    padding: 25px 18px;
+    border-radius: 13px;
+    margin: 12px 0;
+}
+
+.song-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.song-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.song-card p {
+    color: #e2c9a2;
+    font-size: 12px;
+}
+
+.song-link {
+    display: inline-block;
+    margin-top: 17px;
+    background: #d9b36e;
+    color: #3e2818;
+    text-decoration: none;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CUPONES */
+
+.coupon {
+    border: 2px dashed #bd9154;
+    background: #fffaf0;
+    padding: 22px 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.coupon-icon {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.coupon-label {
+    color: #a77a43;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.coupon p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        padding-top: 35px;
+    }
+
+    .house {
+        padding-top: 75px;
+    }
+
+    .roof {
+        height: 125px;
+    }
+
+    .roof-star {
+        top: 15px;
+        font-size: 27px;
+    }
+
+    .roof-lights {
+        top: 87px;
+    }
+
+    .house-body {
+        padding: 55px 12px 20px;
+        min-height: 350px;
+    }
+
+    .house-windows {
+        top: 105px;
+        padding: 0 7%;
+    }
+
+    .window {
+        width: 38px;
+        height: 48px;
+        font-size: 16px;
+        border-width: 3px;
+    }
+
+    .doors {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .door {
+        min-height: 72px;
+        font-size: 22px;
+    }
+
+    .door.big {
+        min-height: 85px;
+    }
+
+    .door.tall {
+        min-height: 152px;
+    }
+
+    .house-garland {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .calendar-note {
+        font-size: 12px;
+    }
+
+    .legend {
+        gap: 12px;
+        font-size: 10px;
+    }
+
+    .modal-card {
+        padding: 30px 19px;
+    }
+
+    .modal-card h2 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 360px) {
+    .doors {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .door {
+        min-height: 65px;
+    }
+
+    .door.tall {
+        min-height: 138px;
+    }
+}
